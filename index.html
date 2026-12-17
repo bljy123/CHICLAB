@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHIC Lab — Computing Hardware & Innovative Circuits</title>
+  <meta name="description" content="CHIC Lab (Computing Hardware & Innovative Circuits) — computing-in-memory, AI accelerators and innovative circuit design." />
+  <meta property="og:title" content="CHIC Lab — Computing Hardware & Innovative Circuits" />
+  <meta property="og:description" content="Designing the silicon that thinks — from circuits to systems." />
+  <meta property="og:url" content="https://jooyoung.com" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='4' fill='%234f46e5'/%3E%3Cpath d='M10 2v4M16 2v4M22 2v4M10 26v4M16 26v4M22 26v4M2 10h4M2 16h4M2 22h4M26 10h4M26 16h4M26 22h4' stroke='%234f46e5' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="CHIC Lab home">
+        <span class="brand-chip" aria-hidden="true"><i></i></span>
+        <span class="brand-text">CHIC<small>Lab</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#research" data-i18n="nav.research">Research</a>
+        <a href="#news" data-i18n="nav.news">News</a>
+        <a href="#members" data-i18n="nav.members">Members</a>
+        <a href="#publications" data-i18n="nav.pubs">Publications</a>
+        <a href="#honors" data-i18n="nav.honors">Honors</a>
+        <a href="#teaching" data-i18n="nav.teaching">Teaching</a>
+        <a href="#contact" class="nav-cta" data-i18n="nav.join">Join Us</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="ko" lang="ko">한글</button>
+      </div>
+      <button class="burger" id="burger" data-i18n-aria="menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <canvas id="circuit" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="hero-kicker" id="heroUni"></p>
+      <h1 class="hero-title" aria-label="CHIC">
+        <span>C</span><span>H</span><span>I</span><span>C</span>
+      </h1>
+      <p class="hero-full" id="heroFull"></p>
+      <a href="#recruit" class="hero-hiring" id="heroHiring" hidden></a>
+      <p class="hero-tagline"><span id="typed"></span><span class="caret">|</span></p>
+      <div class="hero-actions">
+        <a href="#research" class="btn btn-primary" data-i18n="hero.explore">Explore Research</a>
+        <a href="#recruit" class="btn btn-ghost" data-i18n="hero.open">Open Positions →</a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats">
+    <div class="container stats-grid">
+      <div class="stat reveal"><b data-count="pubs">0</b><span data-i18n="stat.pubs">Publications</span></div>
+      <div class="stat reveal"><b data-count="members">0</b><span data-i18n="stat.members">Members</span></div>
+      <div class="stat reveal"><b data-count="areas">0</b><span data-i18n="stat.areas">Research Areas</span></div>
+      <div class="stat reveal"><b data-count="awards">0</b><span data-i18n="stat.honors">Honors</span></div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ================= ABOUT / RECRUIT ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="about.eyebrow">About</span>
+          <h2 data-i18n-html="about.h2">Silicon with <em>Ideas</em></h2>
+        </div>
+        <div class="recruit reveal" id="recruit"></div>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH ================= -->
+    <section class="section alt" id="research">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="research.eyebrow">Research</span>
+          <h2 data-i18n-html="research.h2">What We <em>Build</em></h2>
+        </div>
+        <div class="research-grid" id="researchGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= NEWS ================= -->
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="news.eyebrow">News</span>
+          <h2 data-i18n-html="news.h2">Latest <em>Signals</em></h2>
+        </div>
+        <ol class="timeline" id="newsList"></ol>
+        <div class="center"><button class="btn btn-outline" id="newsMore">Show more</button></div>
+      </div>
+    </section>
+
+    <!-- ================= MEMBERS ================= -->
+    <section class="section alt" id="members">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="members.eyebrow">Members</span>
+          <h2 data-i18n-html="members.h2">The <em>People</em></h2>
+        </div>
+        <div class="tabs reveal" role="tablist" id="memberTabs">
+          <button role="tab" class="tab active" data-tab="prof" data-i18n="tab.prof">Professor</button>
+          <button role="tab" class="tab" data-tab="phd" data-i18n="tab.phd">Ph.D.</button>
+          <button role="tab" class="tab" data-tab="ms" data-i18n="tab.ms">M.S.</button>
+          <button role="tab" class="tab" data-tab="intern" data-i18n="tab.intern">Interns</button>
+          <button role="tab" class="tab" data-tab="alumni" data-i18n="tab.alumni">Alumni</button>
+          <span class="tab-indicator" id="tabIndicator"></span>
+        </div>
+        <div id="memberPanel" class="member-panel"></div>
+      </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS ================= -->
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="pubs.eyebrow">Publications</span>
+          <h2 data-i18n-html="pubs.h2"><em>Publications</em></h2>
+        </div>
+        <div class="pub-tools reveal">
+          <div class="chips" id="pubFilter">
+            <button class="chip active" data-f="all" data-i18n="f.all">All</button>
+            <button class="chip" data-f="journal" data-i18n="f.journal">Journal</button>
+            <button class="chip" data-f="conference" data-i18n="f.conference">Conference</button>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="pubSearch" data-i18n-ph="search" placeholder="Search title, author, venue" />
+          </label>
+        </div>
+        <div id="pubList"></div>
+      </div>
+    </section>
+
+    <!-- ================= HONORS ================= -->
+    <section class="section alt" id="honors">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="honors.eyebrow">Honors</span>
+          <h2 data-i18n-html="honors.h2">Lab <em>Honors</em></h2>
+        </div>
+        <div class="honor-grid" id="honorGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= TEACHING ================= -->
+    <section class="section" id="teaching">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="teaching.eyebrow">Teaching</span>
+          <h2 data-i18n-html="teaching.h2"><em>Courses</em></h2>
+        </div>
+        <div class="course-grid" id="courseGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <div class="container contact-inner reveal">
+        <div>
+          <span class="eyebrow light" data-i18n="contact.eyebrow">Contact</span>
+          <h2 data-i18n-html="contact.h2">Let's build <em>something new.</em></h2>
+          <p class="contact-sub" data-i18n="contact.sub">Join the lab, collaborate, or just say hello — we would love to hear from you.</p>
+          <div id="contactActions"></div>
+        </div>
+        <ul class="contact-list" id="contactList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span id="footerText"></span>
+      <a href="#top" data-i18n="top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>
